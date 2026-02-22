@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phones | Zytrix</title>
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+
+<header>
+    <h1>Zytrix</h1>
+   
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="product.html">product</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="title">Phones📱</div>
+
+<div class="phone-grid">
+
+    <div class="phone-card">
+        <img src="https://m.media-amazon.com/images/I/618vU2qKXQL._AC_UY218_.jpg" alt="iPhone">
+        <h3>iPhone 15</h3>
+        <div class="price">$999</div>
+        <button onclick="addToCart('iPhone 15',999,'https://m.media-amazon.com/images/I/618vU2qKXQL._AC_UY218_.jpg')">Add to cart</button>
+    </div>
+
+    <div class="phone-card">
+        <img src="https://m.media-amazon.com/images/I/517JUt1GuOL._AC_UY218_.jpg" alt="Samsung">
+        <h3>Samsung Galaxy S24</h3>
+        <div class="price">$749</div>
+        <button onclick="addToCart('Samsung Galaxy S24',749,'https://m.media-amazon.com/images/I/517JUt1GuOL._AC_UY218_.jpg')">Add to Cart</button>
+    </div>
+
+    <div class="phone-card">
+        <img src="https://m.media-amazon.com/images/I/61cNdwti0QL._AC_UY218_.jpg" alt="OnePlus">
+        <h3>OnePlus 12</h3>
+        <div class="price">$649</div>
+        <button onclick="addToCart('OnePlus',649,'https://m.media-amazon.com/images/I/61cNdwti0QL._AC_UY218_.jpg')">Add to Cart</button>
+    </div>
+
+    <div class="phone-card">
+        <img src="https://m.media-amazon.com/images/I/71ceEkr+QQL._AC_UY218_.jpg" alt="Xiaomi">
+        <h3>Xiaomi 14</h3>
+        <div class="price">$599</div>
+        <button onclick="addToCart('Xiapmi',599,'https://m.media-amazon.com/images/I/71ceEkr+QQL._AC_UY218_.jpg')">Add to Cart</button>
+    </div>
+
+</div>
+<script>
+
+function addToCart(name, price, image)
+{
+
+let cart = localStorage.getItem("cart");
+
+if(cart == null)
+{
+cart = [];
+}
+else
+{
+cart = JSON.parse(cart);
+}
+
+cart.push({
+name:name,
+price:price,
+image:image
+});
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert(name + " added to cart successfully!");
+
+}
+
+</script>
+<script src="script.js"></script>
+<footer>
+© 2026 Zytrix. All Rights Reserved.
+</footer>
+
+</body>
+</html>
